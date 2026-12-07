@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Random Forest Classifier visualization tool — tune hyperparameters and visualize decision boundaries in real time.">
+  <title>Random Forest Classifier — ML Tools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1 class="sidebar-title">Random Forest<br>Classifier</h1>
+      <button class="close-btn" id="closeBtn" title="Toggle sidebar">&times;</button>
+    </div>
+    <!-- Num Estimators -->
+    <div class="control-group">
+      <label class="control-label accent" for="numEstimators">Num Estimators</label>
+      <div class="number-input-group">
+        <input
+          type="number"
+          id="numEstimators"
+          class="number-input"
+          value="10"
+          min="1"
+          max="200"
+          step="1"
+        >
+        <button class="num-btn" id="btnMinus" title="Decrease">&minus;</button>
+        <button class="num-btn" id="btnPlus" title="Increase">+</button>
+      </div>
+    </div>
+    <!-- Max Features -->
+    <div class="control-group">
+      <label class="control-label" for="maxFeatures">Max Features</label>
+      <div class="select-wrapper">
+        <select id="maxFeatures" class="custom-select">
+          <option value="auto" selected>auto</option>
+          <option value="sqrt">sqrt</option>
+          <option value="log2">log2</option>
+        </select>
+      </div>
+    </div>
+    <!-- Bootstrap -->
+    <div class="control-group">
+      <label class="control-label" for="bootstrap">Bootstrap</label>
+      <div class="select-wrapper">
+        <select id="bootstrap" class="custom-select">
+          <option value="True" selected>True</option>
+          <option value="False">False</option>
+        </select>
+      </div>
+    </div>
+    <!-- Max Samples -->
+    <div class="control-group slider-group">
+      <label class="control-label" for="maxSamples">Max Samples</label>
+      <div class="slider-value-row">
+        <span class="slider-dot"></span>
+        <span class="slider-value" id="maxSamplesValue">1</span>
+      </div>
+      <input
+        type="range"
+        id="maxSamples"
+        class="custom-slider"
+        min="1"
+        max="375"
+        value="1"
+      >
+      <div class="slider-range-labels">
+        <span>1</span>
+        <span>375</span>
+      </div>
+    </div>
+    <!-- Regenerate Data -->
+    <button class="run-btn" id="regenBtn" style="margin-top:8px; opacity:0.7; font-size:13px;">
+      ↻ New Data
+    </button>
+    <!-- Run Button -->
+    <button class="run-btn" id="runBtn">Run Algorithm</button>
+  </aside>
+  <!-- ==================== PLOT ==================== -->
+  <main class="plot-area">
+    <div class="plot-container" style="width:100%; height:100%;">
+      <canvas id="scatterPlot"></canvas>
+    </div>
+    <div class="status-overlay" id="statusOverlay">
+      <div class="status-spinner"></div>
+      <span>Training Random Forest…</span>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
